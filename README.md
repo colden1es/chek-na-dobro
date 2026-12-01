@@ -46,7 +46,7 @@
 
 ## Видео-демо
 
-[▶ Смотреть видео (68 секунд, со звуком)](https://drive.google.com/file/d/13YAWMD1aVTIwbm7uOgKmo9lhnoOT-DZB/view?usp=sharing)
+[▶ Смотреть видео (68 секунд, со звуком)](https://drive.google.com/file/d/1OK40yF7gQpahGTcwKXgtkba9lLAArUjp/view?usp=sharing)
 
 Короткий проход по всем трём ролям: донор покупает сертификат, Фонд передаёт его семье, семья платит на демо-кассе, донор видит чек и покрытие, Фонд ловит повторную выдачу. Файл также лежит в репозитории: [`docs/demo.mp4`](docs/demo.mp4).
 

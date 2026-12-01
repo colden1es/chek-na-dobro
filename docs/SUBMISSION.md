@@ -4,7 +4,7 @@
 
 - Сайт: https://colden1es.github.io/chek-na-dobro/
 - Репозиторий: https://github.com/colden1es/chek-na-dobro
-- Видео-демо: https://drive.google.com/file/d/13YAWMD1aVTIwbm7uOgKmo9lhnoOT-DZB/view?usp=sharing (68 секунд, музыка: Muza Production — «Kalinka», Pixabay Content License)
+- Видео-демо: https://drive.google.com/file/d/1OK40yF7gQpahGTcwKXgtkba9lLAArUjp/view?usp=sharing (68 секунд, музыка: Muza Production — «Kalinka», Pixabay Content License)
 - Файл видео: `docs/demo.mp4`
 - Скриншоты: `docs/screens/`
 - Скриншот виджета X5: `docs/widget.png`
