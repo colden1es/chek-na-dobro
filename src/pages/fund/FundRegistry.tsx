@@ -4,7 +4,7 @@ import { Search } from 'lucide-react'
 import { format } from 'date-fns'
 import { ru } from 'date-fns/locale'
 import { useData } from '../../store/DataProvider'
-import { Badge, Button, Card, EmptyState, Field, Modal, inputClass, useToast } from '../../components/ui'
+import { Badge, Button, Card, EmptyState, Field, Modal, SelectMenu, inputClass, useToast } from '../../components/ui'
 import { STATUS_LABELS, STATUS_TONE } from '../../domain/certificate'
 import { familyOf, ngoOf, storeOf } from '../../domain/selectors'
 import { formatMoney } from '../../domain/money'
@@ -178,12 +178,12 @@ export function FundRegistry() {
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2">
-              <div className="rounded-btn border border-line p-3 text-sm">
+              <div className="rounded-2xl border border-line p-3 text-sm">
                 <div className="text-xs text-muted">Семья</div>
                 <div className="font-semibold">{openFamily?.label ?? 'не назначена'}</div>
                 <div className="text-xs text-muted">{openFamily ? `${openFamily.region} · ${ngoOf(state, open.familyId)?.name ?? 'НКО'}` : '—'}</div>
               </div>
-              <div className="rounded-btn border border-line p-3 text-sm">
+              <div className="rounded-2xl border border-line p-3 text-sm">
                 <div className="text-xs text-muted">Магазин / остаток</div>
                 <div className="font-semibold">{storeOf(state, open)?.name ?? 'покупки не было'}</div>
                 <div className="text-xs text-muted">остаток {formatMoney(open.balance)}</div>
@@ -191,17 +191,22 @@ export function FundRegistry() {
             </div>
 
             {open.status === 'ISSUED' && (
-              <div className="rounded-btn border border-brand-100 bg-brand-50 p-3">
+              <div className="rounded-2xl border border-brand-100 bg-brand-50 p-4">
                 <Field label="Передать семье">
-                  <div className="flex flex-col gap-2 sm:flex-row">
-                    <select value={assignTo} onChange={event => setAssignTo(event.target.value)} className={inputClass}>
-                      <option value="">Выберите семью</option>
-                      {state.families.map(family => (
-                        <option key={family.id} value={family.id}>
-                          {family.label} · {family.region}
-                        </option>
-                      ))}
-                    </select>
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
+                    <SelectMenu
+                      value={assignTo}
+                      onChange={setAssignTo}
+                      placeholder="Выберите семью"
+                      ariaLabel="Семья"
+                      inline
+                      className="min-w-0 flex-1"
+                      options={state.families.map(family => ({
+                        value: family.id,
+                        label: family.label,
+                        hint: family.region,
+                      }))}
+                    />
                     <Button onClick={assign} disabled={!assignTo}>
                       Передать
                     </Button>

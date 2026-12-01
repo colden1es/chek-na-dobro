@@ -1,6 +1,6 @@
-import { createContext, useCallback, useContext, useEffect, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
-import { X } from 'lucide-react'
+import { Check, ChevronDown, X } from 'lucide-react'
 
 /* ---------- Button ---------- */
 
@@ -204,7 +204,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {items.map(item => (
           <div
             key={item.id}
-            className={`pointer-events-auto w-full max-w-sm rounded-btn border px-4 py-3 text-sm font-medium shadow-lift ${
+            className={`pointer-events-auto w-full max-w-sm rounded-2xl border px-4 py-3 text-sm font-medium shadow-lift ${
               item.tone === 'error'
                 ? 'border-accent bg-accent text-white'
                 : item.tone === 'info'
@@ -293,6 +293,108 @@ export function EmptyState({ title, text }: { title: string; text: string }) {
     <div className="rounded-card border border-dashed border-line bg-surface p-10 text-center">
       <div className="text-xl font-extrabold">{title}</div>
       <p className="mx-auto mt-2 max-w-md text-sm text-muted">{text}</p>
+    </div>
+  )
+}
+
+/* ---------- Select ---------- */
+
+export interface SelectOption {
+  value: string
+  label: string
+  hint?: string
+}
+
+export function SelectMenu({
+  value,
+  onChange,
+  options,
+  placeholder = 'Выберите',
+  ariaLabel,
+  className = '',
+  inline = false,
+}: {
+  value: string
+  onChange: (value: string) => void
+  options: SelectOption[]
+  placeholder?: string
+  ariaLabel?: string
+  className?: string
+  inline?: boolean
+}) {
+  const [open, setOpen] = useState(false)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const selected = options.find(option => option.value === value)
+
+  useEffect(() => {
+    if (!open) return
+    const onPointerDown = (event: MouseEvent) => {
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false)
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('mousedown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [open])
+
+  return (
+    <div ref={rootRef} className={`relative ${className}`}>
+      <button
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={ariaLabel}
+        onClick={() => setOpen(previous => !previous)}
+        className={`${inputClass} flex items-center justify-between gap-3 text-left`}
+      >
+        <span className={`min-w-0 truncate ${selected ? 'text-ink' : 'text-muted/70'}`}>
+          {selected?.label ?? placeholder}
+        </span>
+        <ChevronDown
+          size={16}
+          className={`shrink-0 text-muted transition-transform duration-150 ${open ? 'rotate-180' : ''}`}
+        />
+      </button>
+
+      {open && (
+        <div
+          role="listbox"
+          aria-label={ariaLabel}
+          className={`z-30 mt-2 max-h-72 overflow-y-auto rounded-2xl border border-line bg-surface p-1.5 shadow-lift ${
+            inline ? 'relative' : 'absolute left-0 right-0'
+          }`}
+        >
+          {options.map(option => {
+            const active = option.value === value
+            return (
+              <button
+                type="button"
+                role="option"
+                aria-selected={active}
+                key={option.value}
+                onClick={() => {
+                  onChange(option.value)
+                  setOpen(false)
+                }}
+                className={`flex w-full items-start gap-2 rounded-xl px-3 py-2.5 text-left text-sm transition-colors ${
+                  active ? 'bg-brand-50 text-brand-700' : 'text-ink hover:bg-bg'
+                }`}
+              >
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold leading-snug">{option.label}</span>
+                  {option.hint && <span className="mt-0.5 block text-[11px] text-muted">{option.hint}</span>}
+                </span>
+                {active && <Check size={15} className="mt-0.5 shrink-0" />}
+              </button>
+            )
+          })}
+        </div>
+      )}
     </div>
   )
 }

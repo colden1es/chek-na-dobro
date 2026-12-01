@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AlertTriangle, CheckCircle2, Info, XCircle } from 'lucide-react'
 import { useData } from '../../store/DataProvider'
-import { Badge, Button, Card, Field, inputClass, useToast } from '../../components/ui'
+import { Badge, Button, Card, Field, SelectMenu, useToast } from '../../components/ui'
 import { amountCap, blocking, lastHelpFor, validateIssue, warnings } from '../../domain/rules'
 import { formatMoney } from '../../domain/money'
 import { format } from 'date-fns'
@@ -54,13 +54,16 @@ export function FundIssue() {
       <div className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
         <Card className="space-y-4 p-5">
           <Field label="Семья" hint={`Лимит по составу: ${formatMoney(amountCap(family))}`}>
-            <select value={familyId} onChange={event => setFamilyId(event.target.value)} className={inputClass}>
-              {state.families.map(item => (
-                <option key={item.id} value={item.id}>
-                  {item.label} · {item.region}
-                </option>
-              ))}
-            </select>
+            <SelectMenu
+              value={familyId}
+              onChange={setFamilyId}
+              ariaLabel="Семья"
+              options={state.families.map(item => ({
+                value: item.id,
+                label: item.label,
+                hint: item.region,
+              }))}
+            />
           </Field>
 
           <Field label="Сумма">
@@ -69,7 +72,7 @@ export function FundIssue() {
                 <button
                   key={value}
                   onClick={() => setAmount(value)}
-                  className={`rounded-btn border px-3 py-3 text-sm font-bold transition-colors ${
+                  className={`rounded-2xl border px-3 py-3 text-sm font-bold transition-colors ${
                     amount === value ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-line hover:border-brand-200'
                   }`}
                 >
@@ -80,14 +83,14 @@ export function FundIssue() {
           </Field>
 
           <Field label="Программа">
-            <select className="w-full rounded-btn border border-line bg-surface px-3 py-2.5 text-sm" defaultValue="food">
+            <select className="w-full rounded-2xl border border-line bg-surface px-3 py-2.5 text-sm" defaultValue="food">
               <option value="food">Продуктовая помощь</option>
               <option value="school">Школьный набор</option>
               <option value="care">Гигиена и уход</option>
             </select>
           </Field>
 
-          <div className="rounded-btn bg-bg p-3 text-xs text-muted">
+          <div className="rounded-2xl bg-bg p-4 text-xs text-muted">
             <div className="font-semibold text-ink">Профиль семьи</div>
             <div className="mt-1">
               {family.composition.adults} взрослых · {family.composition.children} детей · {family.composition.elderly} пожилых
@@ -111,7 +114,7 @@ export function FundIssue() {
 
           <ul className="mt-3 space-y-2">
             {results.map((result, index) => (
-              <li key={index} className="flex items-start gap-2 rounded-btn border border-line p-3 text-sm">
+              <li key={index} className="flex items-start gap-2 rounded-2xl border border-line p-3 text-sm">
                 {result.ok ? (
                   <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-brand-500" />
                 ) : result.severity === 'block' ? (
@@ -130,12 +133,12 @@ export function FundIssue() {
           </ul>
 
           {blocked.length > 0 && (
-            <div className="mt-4 rounded-btn border border-[#f8cfcb] bg-accent-50 p-3 text-sm text-accent">
+            <div className="mt-4 rounded-2xl border border-[#f8cfcb] bg-accent-50 p-4 text-sm text-accent">
               Выпуск заблокирован: {blocked[0].ok === false ? blocked[0].message : ''}
             </div>
           )}
           {blocked.length === 0 && warned.length > 0 && (
-            <div className="mt-4 rounded-btn border border-[#f0e0bd] bg-warn-50 p-3 text-sm text-warn">
+            <div className="mt-4 rounded-2xl border border-[#f0e0bd] bg-warn-50 p-4 text-sm text-warn">
               Есть предупреждение: {warned[0].ok === false ? warned[0].message : ''}. Выпуск возможен.
             </div>
           )}

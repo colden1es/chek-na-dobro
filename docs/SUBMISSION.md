@@ -4,7 +4,8 @@
 
 - Сайт: https://colden1es.github.io/chek-na-dobro/
 - Репозиторий: https://github.com/colden1es/chek-na-dobro
-- Видео-демо: `docs/demo.webm` (65 секунд, без звука, с подписями)
+- Видео-демо: https://drive.google.com/file/d/12YJzu36J2913toGlgOWioMvj_b8YdBUK/view?usp=sharing (72 секунды, со звуком)
+- Файл видео: `docs/demo.mp4`
 - Скриншоты: `docs/screens/`
 - Скриншоты виджета X5: `docs/widget.png`, `docs/check.png` — добавить перед отправкой
 

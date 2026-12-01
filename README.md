@@ -46,7 +46,9 @@
 
 ## Видео-демо
 
-Короткий проход по всем трём ролям — 65 секунд, без звука, с подписями шагов: [`docs/demo.webm`](docs/demo.webm).
+[▶ Смотреть видео (72 секунды, со звуком)](https://drive.google.com/file/d/12YJzu36J2913toGlgOWioMvj_b8YdBUK/view?usp=sharing)
+
+Короткий проход по всем трём ролям: донор покупает сертификат, Фонд передаёт его семье, семья платит на демо-кассе, донор видит чек и покрытие, Фонд ловит повторную выдачу. Файл также лежит в репозитории: [`docs/demo.mp4`](docs/demo.mp4).
 
 ## Скриншоты
 
@@ -55,6 +57,8 @@
 ![Чек и покрытие](docs/screens/03-receipt.png)
 
 ![Дашборд Фонда](docs/screens/04-fund-dashboard.png)
+
+![Передача сертификата семье](docs/screens/09-assign-modal.png)
 
 ![Карта семьи](docs/screens/06-family-card.png)
 
@@ -122,12 +126,12 @@ npm run build      # typecheck + production build
 npm test           # 24 теста
 ```
 
-## Деплой на GitHub Pages
+## Сайт и деплой
 
-1. Создайте репозиторий и запушьте `main`.
-2. **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Workflow `.github/workflows/deploy.yml` соберёт и опубликует `dist`.
-4. Сайт будет доступен по адресу `https://<username>.github.io/<repo>/` — HashRouter и `base: './'` уже настроены.
+- Сайт: https://colden1es.github.io/chek-na-dobro/
+- Репозиторий: https://github.com/colden1es/chek-na-dobro
+- Публикация автоматическая: push в `main` → workflow `deploy.yml` → GitHub Pages. В настройках репозитория выбран источник **GitHub Actions**.
+- При форке достаточно включить **Settings → Pages → Source: GitHub Actions** и запушить `main`. `HashRouter` и `base: './'` уже настроены.
 
 ## Структура
 
