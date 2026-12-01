@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    font-feature-settings: 'ss01' on, 'cv11' on;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-sans font-extrabold;
+    letter-spacing: -0.03em;
+  }
+
+  ::selection {
+    background: #c9eea8;
+    color: #003d1b;
+  }
+
+  :focus-visible {
+    outline: 3px solid rgba(68, 166, 53, 0.55);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-sans text-[11px] font-bold uppercase tracking-[0.1em] text-muted;
+  }
+
+  .rule {
+    @apply border-t border-line;
+  }
+
+  .link-draw {
+    @apply relative inline-flex items-center gap-1 font-semibold text-brand-700;
+  }
+
+  .link-draw::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .link-draw:hover::after,
+  .link-draw:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .card-lift {
+    transition:
+      transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .card-lift:hover {
+    transform: translateY(-3px);
+    border-color: #bce5ac;
+    box-shadow: 0 24px 44px -30px rgba(0, 90, 40, 0.45);
+  }
+
+  .perforation {
+    position: relative;
+    border-top: 1px dashed rgba(34, 36, 41, 0.18);
+  }
+
+  .paper-note {
+    background-image: linear-gradient(to bottom, rgba(227, 229, 226, 0.8) 1px, transparent 1px);
+    background-size: 100% 32px;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+/* Hero entrance: blocks arrive once, then stand. */
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes enter-settle {
+  from {
+    transform: scale(1.03);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.enter {
+  animation: enter-up 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.enter-2 {
+  animation-delay: 90ms;
+}
+
+.enter-3 {
+  animation-delay: 180ms;
+}
+
+.enter-4 {
+  animation-delay: 270ms;
+}
+
+.enter-media {
+  animation:
+    enter-fade 700ms ease-out both,
+    enter-settle 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .card-lift:hover {
+    transform: none;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  nav,
+  button,
+  .demo-strip {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+}
