@@ -64,6 +64,12 @@
 
 ![Карта семьи](docs/screens/06-family-card.png)
 
+## Виджет X5
+
+Проект собран в Claude Code с официальным виджетом X5 Club. Скриншот счётчика токенов за день:
+
+![Виджет X5 в Claude Code](docs/widget.png)
+
 ## Как работает
 
 ```
